@@ -1,0 +1,37 @@
+<h1>Log In</h1>
+
+<% if flash[:alert] %>
+  <p><%= flash[:alert] %></p>
+<% end %>
+
+<% if flash[:notice] %>
+  <p><%= flash[:notice] %></p>
+<% end %>
+
+<%= form_with url: login_path, method: :post do |form| %>
+  <div>
+    <span>Log in as:</span><br>
+    <label>
+      <%= form.radio_button :login_type, "student", checked: (params[:login_type] != "staff") %>
+      Student (using Student ID)
+    </label>
+    <label>
+      <%= form.radio_button :login_type, "staff", checked: (params[:login_type] == "staff") %>
+      Staff (using Staff ID)
+    </label>
+  </div>
+
+  <div>
+    <%= form.label :identifier, "Student ID or Staff ID" %><br>
+    <%= form.text_field :identifier, value: params[:identifier], required: true, autofocus: true %>
+  </div>
+
+  <div>
+    <%= form.label :password, "Password" %><br>
+    <%= form.password_field :password, required: true %>
+  </div>
+
+  <div>
+    <%= form.submit "Log In" %>
+  </div>
+<% end %>

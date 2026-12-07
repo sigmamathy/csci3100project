@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  role: 1
+  first_name: MyString
+  last_name: MyString
+  email: MyString
+  student_id: MyString
+  staff_id: MyString
+  sex: MyString
+  born_date: 2026-12-08
+  student_year: 1
+  password_digest: MyString
+
+two:
+  role: 1
+  first_name: MyString
+  last_name: MyString
+  email: MyString
+  student_id: MyString
+  staff_id: MyString
+  sex: MyString
+  born_date: 2026-12-08
+  student_year: 1
+  password_digest: MyString
