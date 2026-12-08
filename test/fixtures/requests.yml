@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  lost_item: one
+  message: MyString
+  status: 1
+  date: 2026-12-08
+  decline_reason: MyString
+
+two:
+  user: two
+  lost_item: two
+  message: MyString
+  status: 1
+  date: 2026-12-08
+  decline_reason: MyString

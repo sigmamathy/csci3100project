@@ -1,37 +1,43 @@
-<h1>Log In</h1>
+<div class="login-page">
+  <h2 class="home-service-banner">CUHK Lost Item Retrieve Service</h2>
+  <div class="login-card">
+    <h1><b>Log In</b></h1>
+    <hr class="section-divider">
 
-<% if flash[:alert] %>
-  <p><%= flash[:alert] %></p>
-<% end %>
+    <% if flash[:alert] %>
+      <p class="flash-alert"><%= flash[:alert] %></p>
+    <% end %>
 
-<% if flash[:notice] %>
-  <p><%= flash[:notice] %></p>
-<% end %>
+    <% if flash[:notice] %>
+      <p class="flash-notice"><%= flash[:notice] %></p>
+    <% end %>
 
-<%= form_with url: login_path, method: :post do |form| %>
-  <div>
-    <span>Log in as:</span><br>
-    <label>
-      <%= form.radio_button :login_type, "student", checked: (params[:login_type] != "staff") %>
-      Student (using Student ID)
-    </label>
-    <label>
-      <%= form.radio_button :login_type, "staff", checked: (params[:login_type] == "staff") %>
-      Staff (using Staff ID)
-    </label>
+    <%= form_with url: login_path, method: :post do |form| %>
+      <div class="field-group">
+        <div class="role-row">
+        <span class="field-label">Log in as:</span>
+          <label>
+            <%= form.radio_button :login_type, "student", checked: (params[:login_type] != "staff") %>
+            Student
+          </label>
+          <label>
+            <%= form.radio_button :login_type, "staff", checked: (params[:login_type] == "staff") %>
+            Staff
+          </label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <%= form.label :identifier, "Student ID or Staff ID" %>
+        <%= form.text_field :identifier, value: params[:identifier], required: true, autofocus: true, class: "text-input" %>
+      </div>
+
+      <div class="field-group">
+        <%= form.label :password, "Password" %>
+        <%= form.password_field :password, required: true, class: "text-input" %>
+      </div>
+
+      <%= form.submit "Log In", class: "submit-btn" %>
+    <% end %>
   </div>
-
-  <div>
-    <%= form.label :identifier, "Student ID or Staff ID" %><br>
-    <%= form.text_field :identifier, value: params[:identifier], required: true, autofocus: true %>
-  </div>
-
-  <div>
-    <%= form.label :password, "Password" %><br>
-    <%= form.password_field :password, required: true %>
-  </div>
-
-  <div>
-    <%= form.submit "Log In" %>
-  </div>
-<% end %>
+</div>

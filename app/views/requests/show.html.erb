@@ -1,0 +1,113 @@
+<div class="home-page">
+  <div class="home-card" style="max-width: 1000px;">
+    <div class="home-header">
+      <h1>Request #<%= @request.id %> Details</h1>
+      <%= link_to "Back to Records", records_path, class: "btn-secondary" %>
+    </div>
+
+    <% if flash[:notice] %>
+      <p class="flash-notice"><%= flash[:notice] %></p>
+    <% end %>
+
+    <% if flash[:alert] %>
+      <p class="flash-alert"><%= flash[:alert] %></p>
+    <% end %>
+
+    <div class="review-grid">
+      <section class="review-box">
+        <h2>Student Information</h2>
+        <p><strong>Name:</strong> <%= "#{@request.user.first_name} #{@request.user.last_name}" %></p>
+        <p><strong>Student ID:</strong> <%= @request.user.student_id.presence || "N/A" %></p>
+        <p><strong>Email:</strong> <%= @request.user.email %></p>
+        <p><strong>Sex:</strong> <%= @request.user.sex %></p>
+        <p><strong>Date of Birth:</strong> <%= @request.user.born_date.strftime("%Y-%m-%d") %></p>
+        <p><strong>Student Year:</strong> <%= @request.user.student_year.presence || "N/A" %></p>
+      </section>
+
+      <section class="review-box">
+        <h2>Item Information</h2>
+        <p><strong>Item ID:</strong> <%= @request.item.id %></p>
+        <p><strong>Item Name:</strong> <%= @request.item.item_name %></p>
+        <p><strong>Item Type:</strong> <%= @request.item.item_type %></p>
+        <p><strong>Facility:</strong> <%= @request.item.facility %></p>
+        <p><strong>Date Found:</strong> <%= @request.item.date.strftime("%Y-%m-%d") %></p>
+        <p><strong>Item Status:</strong> <%= @request.item.status.capitalize %></p>
+
+        <% if @request.item.item_picture.attached? %>
+          <div class="record-evidence">
+            <strong>Item Picture:</strong><br>
+            <%= image_tag @request.item.item_picture, alt: @request.item.item_name %>
+          </div>
+        <% end %>
+      </section>
+    </div>
+
+    <hr class="section-divider">
+
+    <section class="review-box">
+      <div class="home-header">
+        <h2>Claim Request Information</h2>
+        <span class="status-badge status-<%= @request.status %>"><%= @request.status.capitalize %></span>
+      </div>
+
+      <p><strong>Request Date:</strong> <%= @request.date.strftime("%Y-%m-%d") %></p>
+      <p><strong>Message:</strong> <%= @request.message %></p>
+
+      <% if @request.declined? %>
+        <p class="decline-reason">
+          <strong>Decline Reason:</strong>
+          <%= @request.decline_reason.presence || "No reason provided." %>
+        </p>
+      <% end %>
+
+      <% if @request.evidence.attached? %>
+        <div class="record-evidence">
+          <strong>Submitted Evidence:</strong><br>
+          <%= image_tag @request.evidence, alt: "Evidence for request ##{@request.id}" %>
+        </div>
+      <% end %>
+    </section>
+
+    <% if @request.pending? %>
+      <hr class="section-divider">
+
+      <section class="claim-section">
+        <h2>Review Decision</h2>
+
+        <%= form_with model: @request, url: decline_request_path(@request), method: :patch do |form| %>
+          <div class="field-group">
+            <%= form.label :decline_reason, "Decline Reason (required if declining)" %>
+            <%= form.text_area :decline_reason,
+                  rows: 3,
+                  class: "text-input",
+                  placeholder: "Explain why this claim is declined..." %>
+          </div>
+
+          <div class="claim-actions">
+            <%= form.submit "Decline", class: "btn-danger" %>
+          </div>
+        <% end %>
+
+        <div class="claim-actions" style="margin-top: 0.75rem;">
+          <%= button_to "Accept",
+                accept_request_path(@request),
+                method: :patch,
+                data: { turbo_confirm: "Accept this request and close the item?" },
+                class: "btn-accept" %>
+        </div>
+      </section>
+    <% end %>
+
+    <% if current_user.admin? %>
+      <hr class="section-divider">
+
+      <div class="claim-actions">
+        <%= button_to "Delete Record",
+              delete_request_record_path,
+              method: :delete,
+              data: { turbo_confirm: "Are you sure you want to permanently delete this request record?" },
+              class: "btn-danger" %>
+      </div>
+    <% end %>
+  </div>
+</div>

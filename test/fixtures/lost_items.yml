@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  facility: MyString
+  item_name: MyString
+  item_type: MyString
+  date: 2026-12-08
+  status: 1
+
+two:
+  facility: MyString
+  item_name: MyString
+  item_type: MyString
+  date: 2026-12-08
+  status: 1

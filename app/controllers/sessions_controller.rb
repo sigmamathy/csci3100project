@@ -1,6 +1,8 @@
 class SessionsController < ApplicationController
+  skip_before_action :require_login, only: %i[new create]
+
   def new
-    redirect_to root_path if logged_in?
+    redirect_to home_path if logged_in?
   end
 
   def create
@@ -16,10 +18,11 @@ class SessionsController < ApplicationController
       end
 
     if user&.authenticate(params[:password])
+      return_to = session.delete(:return_to)
       reset_session
       session[:user_id] = user.id
       flash[:notice] = "Signed in as #{user.first_name} #{user.last_name} (#{user.role})."
-      redirect_to root_path
+      redirect_to safe_redirect_path(return_to) || home_path
     else
       flash.now[:alert] = "Invalid role, ID, or password."
       render :new, status: :unprocessable_entity
@@ -30,5 +33,15 @@ class SessionsController < ApplicationController
     reset_session
     flash[:notice] = "You have been logged out."
     redirect_to login_path, status: :see_other
+  end
+
+  private
+
+  def safe_redirect_path(path)
+    return nil if path.blank?
+    return nil unless path.start_with?("/") && !path.start_with?("//")
+    return nil if path == login_path
+
+    path
   end
 end

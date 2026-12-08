@@ -1,0 +1,61 @@
+<div class="home-page">
+  <div class="home-card" style="max-width: 1000px;">
+    <div class="home-header">
+      <h1>Upload Lost Item</h1>
+    </div>
+
+    <% if @lost_item.errors.any? %>
+      <div class="flash-alert" style="margin-top: 1rem;">
+        <% @lost_item.errors.full_messages.each do |msg| %>
+          <p style="margin: 0.2rem 0;"><%= msg %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%= form_with model: @lost_item, url: upload_path, method: :post, multipart: true, style: "margin-top: 1.25rem;" do |form| %>
+      <div class="field-group">
+        <%= form.label :facility, "Facility" %>
+        <% if current_user.staff? %>
+          <%= form.select :facility,
+                options_for_select([[current_user.facility, current_user.facility]], current_user.facility),
+                {},
+                { disabled: true, class: "text-input input-locked" } %>
+          <%= form.hidden_field :facility, value: current_user.facility %>
+        <% else %>
+          <%= form.select :facility,
+                UploadController::FACILITIES,
+                { prompt: "Select a facility" },
+                { required: true, class: "text-input" } %>
+        <% end %>
+      </div>
+
+      <div class="field-group">
+        <%= form.label :item_type, "Item Type" %>
+        <%= form.select :item_type,
+              UploadController::ITEM_TYPES,
+              { prompt: "Select an item type" },
+              { required: true, class: "text-input" } %>
+      </div>
+
+      <div class="field-group">
+        <%= form.label :item_name, "Item Name" %>
+        <%= form.text_field :item_name,
+              required: true,
+              placeholder: "e.g. Black Umbrella, Silver MacBook Charger",
+              class: "text-input" %>
+      </div>
+
+      <div class="field-group">
+        <%= form.label :item_picture, "Item Picture" %>
+        <%= form.file_field :item_picture,
+              accept: "image/*",
+              class: "file-input" %>
+      </div>
+
+      <div class="claim-actions">
+        <%= form.submit "Upload", class: "btn-primary" %>
+        <%= link_to "Cancel", home_path, class: "btn-secondary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

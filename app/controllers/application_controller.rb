@@ -3,6 +3,8 @@ class ApplicationController < ActionController::Base
 
   helper_method :current_user, :logged_in?
 
+  before_action :require_login
+
   private
 
   def current_user
@@ -15,8 +17,9 @@ class ApplicationController < ActionController::Base
 
   def require_login
     unless logged_in?
+      session[:return_to] = request.fullpath if request.get?
       flash[:alert] = "Please log in first."
-      redirect_to login_path
+      redirect_to login_path, status: :see_other
     end
   end
 end

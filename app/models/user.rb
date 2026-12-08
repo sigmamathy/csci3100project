@@ -1,4 +1,5 @@
 class User < ApplicationRecord
+  has_many :requests, dependent: :destroy
   has_secure_password
 
   enum :role, { student: 0, staff: 1, admin: 2 }, validate: true
@@ -14,4 +15,5 @@ class User < ApplicationRecord
   validates :student_year, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
 
   validates :staff_id, presence: true, uniqueness: true, if: -> { staff? || admin? }
+  validates :facility, presence: true, if: :staff?
 end

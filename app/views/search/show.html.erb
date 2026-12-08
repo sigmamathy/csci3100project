@@ -1,0 +1,83 @@
+<div class="home-page">
+  <div class="home-card" style="max-width: 760px;">
+    <div class="home-header">
+      <h1><%= @lost_item.item_name %></h1>
+      <%= link_to "Back to Search", search_path, class: "btn-secondary" %>
+    </div>
+
+    <div class="item-detail-box">
+      <div class="item-detail-image">
+        <% if @lost_item.item_picture.attached? %>
+          <%= image_tag @lost_item.item_picture, alt: @lost_item.item_name %>
+        <% else %>
+          <div class="no-image">No Image</div>
+        <% end %>
+      </div>
+
+      <div class="item-detail-meta">
+        <p><strong>Item Type:</strong> <%= @lost_item.item_type %></p>
+        <p><strong>Facility:</strong> <%= @lost_item.facility %></p>
+        <p><strong>Date Found:</strong> <%= @lost_item.date.strftime("%Y-%m-%d") %></p>
+        <p><strong>Status:</strong> <span class="status-badge"><%= @lost_item.status.capitalize %></span></p>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <section class="claim-section">
+      <h2>Claim Request</h2>
+
+      <% if flash[:alert] %>
+        <p class="flash-alert"><%= flash[:alert] %></p>
+      <% end %>
+
+      <% if @request&.errors&.any? %>
+        <div class="flash-alert">
+          <% @request.errors.full_messages.each do |msg| %>
+            <p style="margin: 0.2rem 0;"><%= msg %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% if !current_user.student? %>
+        <p class="claim-hint">Only students can submit claim requests for lost items.</p>
+      <% elsif @existing_request %>
+        <p class="flash-notice">You already have a pending or accepted request for this item.</p>
+        <div class="claim-actions">
+          <%= link_to "Cancel", search_path, class: "btn-secondary" %>
+        </div>
+      <% else %>
+        <p class="claim-hint">Please provide details explaining why this item belongs to you. You may attach additional evidence to support your claim.</p>
+
+        <%= form_with model: @request, url: search_item_requests_path(@lost_item), method: :post, multipart: true do |form| %>
+          <div class="field-group">
+            <%= form.label :message, "Provide your reasons:" %>
+            <%= form.text_area :message, rows: 4, required: true, class: "text-input", placeholder: "Describe distinguishing marks, contents, when/where you lost it..." %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :evidence, "Additional Evidence (Image)" %>
+            <%= form.file_field :evidence, accept: "image/*", class: "file-input" %>
+          </div>
+
+          <div class="claim-actions">
+            <%= form.submit "Confirm", class: "btn-primary" %>
+            <%= link_to "Cancel", search_path, class: "btn-secondary" %>
+          </div>
+        <% end %>
+      <% end %>
+    </section>
+
+    <% if @can_delete_lost_item %>
+      <hr class="section-divider">
+
+      <div class="claim-actions">
+        <%= button_to "Delete Item",
+              delete_lost_item_path,
+              method: :delete,
+              data: { turbo_confirm: "Are you sure you want to permanently delete this lost item?" },
+              class: "btn-danger" %>
+      </div>
+    <% end %>
+  </div>
+</div>

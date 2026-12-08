@@ -1,0 +1,67 @@
+<div class="home-page">
+  <div class="home-card" style="max-width: 900px;">
+    <div class="home-header">
+      <h1>Search Lost Items</h1>
+      <%= link_to "Back to Home", home_path, class: "btn-secondary" %>
+    </div>
+
+    <%= form_with url: search_path, method: :get, class: "filter-bar" do |form| %>
+      <div class="filter-field">
+        <%= form.label :facility, "Facility" %>
+        <%= form.select :facility,
+              options_for_select(@facilities, @selected_facility),
+              { include_blank: "All Facilities" },
+              { class: "text-input" } %>
+      </div>
+
+      <div class="filter-field">
+        <%= form.label :item_type, "Item Type" %>
+        <%= form.select :item_type,
+              options_for_select(@item_types, @selected_item_type),
+              { include_blank: "All Item Types" },
+              { class: "text-input" } %>
+      </div>
+
+      <div class="filter-field">
+        <%= form.label :sort, "Sort By" %>
+        <%= form.select :sort,
+              options_for_select(SearchController::SORT_OPTIONS, @selected_sort),
+              {},
+              { class: "text-input" } %>
+      </div>
+
+      <div class="filter-actions">
+        <%= form.submit "Apply", class: "btn-primary" %>
+        <%= link_to "Reset", search_path, class: "btn-secondary" %>
+      </div>
+    <% end %>
+
+    <% if @lost_items.any? %>
+      <div class="lost-items-grid">
+        <% @lost_items.each do |item| %>
+          <%= link_to search_item_path(item), class: "lost-item-card-link" do %>
+            <div class="lost-item-card">
+              <div class="lost-item-image">
+                <% if item.item_picture.attached? %>
+                  <%= image_tag item.item_picture, alt: item.item_name %>
+                <% else %>
+                  <div class="no-image">No Image</div>
+                <% end %>
+              </div>
+
+              <div class="lost-item-body">
+                <h3><%= item.item_name %></h3>
+                <p><strong>Type:</strong> <%= item.item_type %></p>
+                <p><strong>Facility:</strong> <%= item.facility %></p>
+                <p><strong>Date Found:</strong> <%= item.date.strftime("%Y-%m-%d") %></p>
+                <span class="status-badge"><%= item.status.capitalize %></span>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <p style="margin-top: 1.25rem; color: #64748b;">No opened lost items match the selected filters.</p>
+    <% end %>
+  </div>
+</div>

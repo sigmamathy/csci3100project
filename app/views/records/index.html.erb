@@ -1,0 +1,160 @@
+<div class="home-page">
+  <div class="home-card" style="max-width: 900px;">
+    <div class="home-header">
+      <h1><%= current_user.student? ? "My Requests" : "Student Claim Requests" %></h1>
+      <%= link_to "Back to Home", home_path, class: "btn-secondary" %>
+    </div>
+
+    <% if flash[:notice] %>
+      <p class="flash-notice"><%= flash[:notice] %></p>
+    <% end %>
+
+    <% if flash[:alert] %>
+      <p class="flash-alert"><%= flash[:alert] %></p>
+    <% end %>
+
+    <% if current_user.student? %>
+      <% if @requests.any? %>
+        <div class="records-list">
+          <% @requests.each do |req| %>
+            <div class="record-card">
+              <div class="record-header">
+                <div>
+                  <h3>Request #<%= req.id %> — <%= req.item.item_name %></h3>
+                  <p class="record-sub">
+                    <strong>Facility:</strong> <%= req.item.facility %> |
+                    <strong>Type:</strong> <%= req.item.item_type %> |
+                    <strong>Item Found Date:</strong> <%= req.item.date.strftime("%Y-%m-%d") %>
+                  </p>
+                </div>
+
+                <span class="status-badge status-<%= req.status %>"><%= req.status.capitalize %></span>
+              </div>
+
+              <div class="record-body-grid">
+                <div class="record-item-image">
+                  <% if req.item.item_picture.attached? %>
+                    <%= image_tag req.item.item_picture, alt: req.item.item_name %>
+                  <% else %>
+                    <div class="no-image" style="height: 140px; border-radius: 8px;">No Image</div>
+                  <% end %>
+                </div>
+
+                <div class="record-details">
+                  <p><strong>Request Date:</strong> <%= req.date.strftime("%Y-%m-%d") %></p>
+                  <p><strong>Message:</strong> <%= req.message %></p>
+
+                  <% if req.declined? %>
+                    <p class="decline-reason">
+                      <strong>Decline Reason:</strong>
+                      <%= req.decline_reason.presence || "No reason provided." %>
+                    </p>
+                  <% end %>
+
+                  <% if req.evidence.attached? %>
+                    <div class="record-evidence">
+                      <strong>Submitted Evidence:</strong><br>
+                      <%= image_tag req.evidence, alt: "Evidence for request ##{req.id}" %>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+
+              <% if req.pending? %>
+                <div class="record-actions">
+                  <%= button_to "Cancel Request",
+                        cancel_request_path(req),
+                        method: :delete,
+                        data: { turbo_confirm: "Are you sure you want to cancel this request?" },
+                        class: "btn-danger" %>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <p style="margin-top: 1.25rem; color: #64748b;">You have not submitted any requests yet.</p>
+      <% end %>
+
+    <% elsif current_user.staff? || current_user.admin? %>
+      <%= form_with url: records_path, method: :get, class: "filter-bar" do |form| %>
+        <%= hidden_field_tag :filtered, "1" %>
+
+        <div class="filter-field">
+          <%= form.label :facility, "Facility" %>
+          <% if @facility_locked %>
+            <%= form.select :facility,
+                  options_for_select([[current_user.facility, current_user.facility]], current_user.facility),
+                  {},
+                  { disabled: true, class: "text-input input-locked" } %>
+            <%= hidden_field_tag :facility, current_user.facility %>
+          <% else %>
+            <%= form.select :facility,
+                  options_for_select(@facilities, @selected_facility),
+                  { include_blank: "All Facilities" },
+                  { class: "text-input" } %>
+          <% end %>
+        </div>
+
+        <div class="filter-field">
+          <%= form.label :item_type, "Item Type" %>
+          <%= form.select :item_type,
+                options_for_select(@item_types, @selected_item_type),
+                { include_blank: "All Item Types" },
+                { class: "text-input" } %>
+        </div>
+
+        <div class="filter-field">
+          <%= form.label :sort, "Sort By" %>
+          <%= form.select :sort,
+                options_for_select(RecordsController::SORT_OPTIONS, @selected_sort),
+                {},
+                { class: "text-input" } %>
+        </div>
+
+        <div class="filter-field" style="grid-column: 1 / -1;">
+          <span class="filter-group-label">Status</span>
+          <div class="status-checkbox-group">
+            <% RecordsController::ALL_STATUSES.each do |status_value| %>
+              <label class="checkbox-pill">
+                <%= check_box_tag "statuses[]", status_value, @selected_statuses.include?(status_value) %>
+                <span><%= status_value.capitalize %></span>
+              </label>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="filter-actions">
+          <%= form.submit "Apply", class: "btn-primary" %>
+          <%= link_to "Reset", records_path, class: "btn-secondary" %>
+        </div>
+      <% end %>
+
+      <% if @requests.any? %>
+        <div class="records-list">
+          <% @requests.each do |req| %>
+            <%= link_to review_request_path(req), class: "lost-item-card-link" do %>
+              <div class="record-card record-card-clickable">
+                <div class="record-header">
+                  <div>
+                    <h3><%= req.item.item_name %></h3>
+                    <p class="record-sub">
+                      <strong>Student:</strong> <%= "#{req.user.first_name} #{req.user.last_name}" %> |
+                      <strong>Request Date:</strong> <%= req.date.strftime("%Y-%m-%d") %> |
+                      <strong>Facility:</strong> <%= req.item.facility %> |
+                      <strong>Item Type:</strong> <%= req.item.item_type %>
+                    </p>
+                  </div>
+
+                  <span class="status-badge status-<%= req.status %>"><%= req.status.capitalize %></span>
+                </div>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      <% else %>
+        <p style="margin-top: 1.25rem; color: #64748b;">No student requests match the selected filters.</p>
+      <% end %>
+    <% end %>
+  </div>
+</div>

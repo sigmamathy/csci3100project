@@ -1,0 +1,35 @@
+<div class="home-page">
+  <h2 class="home-service-banner">CUHK Lost Item Retrieve Service</h2>
+  <div class="home-card">
+    <div class="home-header">
+      <h1><b>Welcome <%= current_user.last_name %>, <%= current_user.first_name %></b>
+        <% if current_user.student? %>
+          <span class="status-badge">Student</span>
+        <% elsif current_user.staff? %>
+          <span class="status-badge status-pending">Staff</span>
+        <% else %>
+          <span class="status-badge status-declined">Admin</span>
+        <% end %>
+      </h1>
+      <%= button_to "Log Out", logout_path, method: :delete, class: "btn-logout" %>
+    </div>
+
+    <hr class="section-divider">
+    <% if flash[:notice] %>
+      <p class="flash-notice"><%= flash[:notice] %></p>
+    <% end %>
+
+    <% if flash[:alert] %>
+      <p class="flash-alert"><%= flash[:alert] %></p>
+    <% end %>
+
+    <div class="home-actions">
+      <%= link_to "Search Items", search_path, class: "btn-primary" %>
+      <%= link_to "Show Records", records_path, class: "btn-secondary" %>
+
+      <% if current_user.staff? || current_user.admin? %>
+        <%= link_to "Upload Item", upload_path, class: "btn-secondary" %>
+      <% end %>
+    </div>
+  </div>
+</div>
