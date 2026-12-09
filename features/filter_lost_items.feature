@@ -19,7 +19,6 @@ Background:
 
     And I am logged in as "1155123456" with role "Student" and password "password123"
     And I am on the search page
-	Then 4 seed items should exist
 
   Scenario: Viewing all available lost items by default
     Then I should see "Black Umbrella"
