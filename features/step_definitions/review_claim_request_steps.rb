@@ -1,24 +1,24 @@
 Given("the following users exist:") do |table|
   table.hashes.each do |row|
-    attrs = {
+    user = User.find_or_initialize_by(email: row["email"])
+    user.assign_attributes(
       role: row["role"],
-      email: row["email"],
       password: row["password"],
       first_name: row["first_name"],
       last_name: row["last_name"],
       sex: row["role"] == "staff" ? "M" : "F",
       born_date: row["role"] == "staff" ? Date.new(1988, 9, 3) : Date.new(2005, 4, 12)
-    }
+    )
 
     if row["role"] == "student"
-      attrs[:student_id] = row["student_id"]
-      attrs[:student_year] = 2
+      user.student_id = row["student_id"]
+      user.student_year = 2
     else
-      attrs[:staff_id] = row["staff_id"]
-      attrs[:facility] = row["facility"].presence
+      user.staff_id = row["staff_id"]
+      user.facility = row["facility"].presence
     end
 
-    User.create!(attrs)
+    user.save!
   end
 end
 

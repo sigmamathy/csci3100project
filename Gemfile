@@ -60,6 +60,7 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   gem "rspec-rails"
+  gem "database_cleaner-active_record"
 end
 
 group :development do
@@ -70,7 +71,6 @@ end
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "cucumber-rails", require: false
-  gem "database_cleaner-active_record"
   gem "capybara"
   gem "selenium-webdriver"
 end
