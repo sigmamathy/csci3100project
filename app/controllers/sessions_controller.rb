@@ -21,7 +21,7 @@ class SessionsController < ApplicationController
       return_to = session.delete(:return_to)
       reset_session
       session[:user_id] = user.id
-      flash[:notice] = "Signed in as #{user.first_name} #{user.last_name} (#{user.role})."
+      flash[:notice] = "Signed in as #{user.last_name}, #{user.first_name} (#{user.role})."
       redirect_to safe_redirect_path(return_to) || home_path
     else
       flash.now[:alert] = "Invalid role, ID, or password."

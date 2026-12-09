@@ -2,9 +2,11 @@
 
 This repository is for CUHK CSCI3100 project assignment only.
 
-**Final Membership (Single):** MA, King Sum (SID 1155234403)
+**Final Membership:** MA, King Sum (SID 1155234403)
 
 **Topic:** Option B
+
+**AI Usage:** Google Gemini is used to assist coding.
 
 ## Version
 
@@ -44,52 +46,54 @@ ruby '>=3.3.0'
 
 ## Setup
 
-1. Install Ruby dependencies with Bundler:
+Install ruby dependencies with `bundler`, then prepare the database schema and load the table seeds.
 
 ```
 bundle install
+bundle exec rails db:prepare db:seed
 ```
-
-2. Configure your database (SQLite or PostgreSQL) and ensure the database service is running if using PostgreSQL.
-
-3. Prepare the database schema and seed sample users, 8 lost items (using db/seed_images/sample1.jpg through sample8.jpg), and claim requests:
-
-```
-bundle exec rails db:prepare
-bundle exec rails db:seed
-```
-
 ## Run
 
-Start the Rails server (or `bin/dev` if using Procfile-managed processes):
+Start the Rails server using the command:
 
 ```
 bundle exec bin/rails server
 ```
 
-Then open `http://localhost:3000` in your browser and sign in with a seeded student, staff, or admin account.
+Then open `http://localhost:3000` in your browser will direct you to the login page. You can use the following test accounts to login.
 
-db:create db:migrate db:seed
+### Test Accounts
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Students:
 
-Things you may want to cover:
+* ID: `1155123456`, password: `password123`
 
-* Ruby version
+* ID: `1155123457`, password: `password222`
 
-* System dependencies
+Staffs:
 
-* Configuration
+* ID: `STF001`, password: `staff456`
 
-* Database creation
+* ID: `STF002`, password: `staff555`
 
-* Database initialization
+Admin:
 
-* How to run the test suite
+* ID: `ADM001`, password: `admin789`
 
-* Services (job queues, cache servers, search engines, etc.)
+## Testing
 
-* Deployment instructions
+Run all the tests through `cucumber` at once:
 
-* ...
+```
+bundle exec cucumber
+```
+
+Or run each features one by one, for example:
+
+```
+bundle exec cucumber features/filter_lost_items.feature
+bundle exec cucumber features/review_cliam_request.feature
+bundle exec cucumber features/upload_lost_item.feature
+```
+
+Each of these `.feature` file correspond to the user stories described in [User Stories](#user-stories), and is located in the `features/` directory. 

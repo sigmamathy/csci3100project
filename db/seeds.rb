@@ -1,7 +1,7 @@
 student1 = User.find_or_create_by!(email: "student1@example.com") do |u|
   u.role = :student
   u.first_name = "Tai Man"
-  u.last_name = "CHAN"
+  u.last_name = "Chan"
   u.student_id = "1155123456"
   u.student_year = 2
   u.sex = "M"
@@ -23,7 +23,7 @@ end
 User.find_or_create_by!(email: "staff1@example.com") do |u|
   u.role = :staff
   u.first_name = "Xiao Ming"
-  u.last_name = "WONG"
+  u.last_name = "Wong"
   u.staff_id = "STF001"
   u.sex = "M"
   u.born_date = Date.new(1988, 9, 3)
@@ -34,7 +34,7 @@ end
 User.find_or_create_by!(email: "staff2@example.com") do |u|
   u.role = :staff
   u.first_name = "Xiao Wong"
-  u.last_name = "CHUENG"
+  u.last_name = "Chueng"
   u.staff_id = "STF002"
   u.sex = "M"
   u.born_date = Date.new(1977, 4, 4)
@@ -45,7 +45,7 @@ end
 User.find_or_create_by!(email: "admin1@example.com") do |u|
   u.role = :admin
   u.first_name = "Yi Xin"
-  u.last_name = "LEE"
+  u.last_name = "Lee"
   u.staff_id = "ADM001"
   u.sex = "F"
   u.born_date = Date.new(1985, 1, 20)
