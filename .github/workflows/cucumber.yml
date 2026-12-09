@@ -27,7 +27,9 @@ jobs:
           bundler-cache: false
 
       - name: Prepare test database
-        run: bundle exec rails db:prepare
+        run: |
+          bundle install
+          bundle exec rails db:prepare db:seed
 
       - name: Run Cucumber features
         run: bundle exec cucumber
