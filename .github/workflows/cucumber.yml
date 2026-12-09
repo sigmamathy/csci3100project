@@ -1,0 +1,33 @@
+name: Cucumber Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  cucumber:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      RAILS_ENV: test
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        id: setup-ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4.0"
+          bundler-cache: false
+
+      - name: Prepare test database
+        run: bundle exec rails db:prepare
+
+      - name: Run Cucumber features
+        run: bundle exec cucumber

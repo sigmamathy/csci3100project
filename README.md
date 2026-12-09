@@ -14,6 +14,14 @@ source "https://rubygems.org"
 ruby '>=3.3.0'
 ```
 
+## User Stories
+
+* **Search and filter lost item.** As a student. I want to filter available lost items by item type and facility. So that I can find my lost item easier.
+
+* **Accept or decline a claim request.** As a facility staff member. I want to review student claim requests. So that the lost items can be returned to the right owners. 
+
+* **Upload a new lost item.** As a facility staff member. I want to upload a new lost item found in my facility. So that the item can be appeared on the search page.
+
 ## Features
 
 * **Session-based login and logout system.** Users are divided into three roles: `student`, `staff` and `admin`, each role has different capabilities and limitations. Direct URL access without login or attempting to bypass roles are disallowed to protect security and ensure the operation work as intended.
